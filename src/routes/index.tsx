@@ -97,7 +97,7 @@ function Index() {
   const [commandHistory, setCommandHistory] = useState<{type: 'command'|'output'|'error', text: string}[]>(terminalState.commandHistory)
   const [inputValue, setInputValue] = useState(terminalState.inputValue)
   const inputRef = useRef<HTMLInputElement>(null)
-  const terminalEndRef = useRef<HTMLDivElement>(null)
+  const terminalContainerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => { terminalState.lineIndex = lineIndex }, [lineIndex])
   useEffect(() => { terminalState.charIndex = charIndex }, [charIndex])
@@ -107,7 +107,9 @@ function Index() {
   useEffect(() => { terminalState.inputValue = inputValue }, [inputValue])
 
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    if (terminalContainerRef.current) {
+      terminalContainerRef.current.scrollTop = terminalContainerRef.current.scrollHeight
+    }
   }, [lines, commandHistory, inputValue, charIndex, done])
 
   const createPage = useServerFn(createPageFn)
@@ -242,9 +244,9 @@ function Index() {
         {/* Subtitle with LED indicators */}
         <div className="flex items-center gap-3 mb-10">
           <h2 className="font-mono text-muted-foreground text-xs uppercase tracking-[0.18em] leading-relaxed">
-            <span className="text-accent-rust">{'>'}</span> Hardware Engineer
+            <span className="text-accent-rust">{'>'}</span> Embedded & Edge AI Engineer
             <span className="text-muted-foreground/40 mx-1.5">|</span>
-            <span className="text-accent-blue">{'>'}</span> Software Developer
+            <span className="text-accent-blue">{'>'}</span> Researcher
             <span className="text-muted-foreground/40 mx-1.5">|</span>
             <span className="text-accent-red">{'>'}</span> Maker
           </h2>
@@ -258,7 +260,7 @@ function Index() {
             <span className="terminal-dot terminal-dot--green" />
             <span className="terminal-header-label">bash — system_init</span>
           </div>
-          <div className="relative z-10 flex-1 overflow-y-auto scrollbar-thin text-oled-green font-mono flex flex-col">
+          <div ref={terminalContainerRef} className="relative z-10 flex-1 overflow-y-auto scrollbar-thin text-oled-green font-mono flex flex-col">
             <div className="mt-auto flex flex-col">
               {lines.map((line, i) => (
               <div key={i} className="whitespace-pre-wrap leading-tight">
@@ -300,7 +302,7 @@ function Index() {
                 </div>
               </div>
             )}
-            <div ref={terminalEndRef} className="shrink-0 h-[30px]" />
+            <div className="shrink-0 h-[30px]" />
             </div>
           </div>
         </div>
@@ -356,47 +358,51 @@ function Index() {
       <section className="py-10">
         <SectionLabel number="02" label="FEATURED BUILDS" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-2 stagger-fade-in">
-          <Card className="group">
-            <div className="flex items-start justify-between mb-3">
-              <h3 className="font-display text-sm text-foreground group-hover:text-accent-rust transition-colors">
-                CYBERDECK MK III
-              </h3>
-              <span className="font-mono text-xs text-muted-foreground bg-muted px-2 py-0.5">
-                2025
-              </span>
-            </div>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              Custom mechanical keyboard & display in a 3D-printed chassis. Raspberry Pi 5, custom embedded Linux.
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {['Hardware', 'C++', 'Linux'].map((t) => (
-                <span key={t} className="font-mono text-xs text-accent-rust/70 border border-accent-rust/20 px-1.5 py-0.5">
-                  {t}
+          <Link to="/project/$id" params={{ id: 'natanz-simulation' }} className="block outline-none focus:ring-1 focus:ring-accent-rust focus:ring-offset-2 focus:ring-offset-background">
+            <Card className="group h-full cursor-pointer hover:bg-foreground/[0.02]">
+              <div className="flex items-start justify-between mb-3">
+                <h3 className="font-display text-sm text-foreground group-hover:text-accent-rust transition-colors leading-relaxed">
+                  NATANZ CENTRIFUGE SIMULATION
+                </h3>
+                <span className="font-mono text-xs text-muted-foreground bg-muted px-2 py-0.5">
+                  2026
                 </span>
-              ))}
-            </div>
-          </Card>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                A 3-tier cyber-physical testbed modeling a Stuxnet-class vulnerability in a uranium enrichment plant. Features a physics backend, stateless PLC relay, and a React/Three.js frontend dashboard.
+              </p>
+              <div className="flex flex-wrap gap-1.5 mt-auto">
+                {['React', 'Three.js', 'Cybersecurity', 'Web'].map((t) => (
+                  <span key={t} className="font-mono text-xs text-accent-rust/70 border border-accent-rust/20 px-1.5 py-0.5">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </Card>
+          </Link>
 
-          <Card className="group">
-            <div className="flex items-start justify-between mb-3">
-              <h3 className="font-display text-sm text-foreground group-hover:text-accent-blue transition-colors">
-                NEURAL SYNTH ENGINE
-              </h3>
-              <span className="font-mono text-xs text-muted-foreground bg-muted px-2 py-0.5">
-                2025
-              </span>
-            </div>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              Polyphonic hardware synthesizer using neural network waveform generation on FPGA.
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {['Verilog', 'DSP', 'FPGA'].map((t) => (
-                <span key={t} className="font-mono text-xs text-accent-blue/70 border border-accent-blue/20 px-1.5 py-0.5">
-                  {t}
+          <Link to="/project/$id" params={{ id: 'smart-robotic-arm' }} className="block outline-none focus:ring-1 focus:ring-accent-blue focus:ring-offset-2 focus:ring-offset-background">
+            <Card className="group h-full cursor-pointer hover:bg-foreground/[0.02]">
+              <div className="flex items-start justify-between mb-3">
+                <h3 className="font-display text-sm text-foreground group-hover:text-accent-blue transition-colors leading-relaxed">
+                  SMART ROBOTIC ARM (LLM/ROS2)
+                </h3>
+                <span className="font-mono text-xs text-muted-foreground bg-muted px-2 py-0.5">
+                  2026
                 </span>
-              ))}
-            </div>
-          </Card>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                A direct language-to-robot control pipeline integrating a local LLM (gemma2:4b via Ollama) with a simulated UR5e robotic arm using ROS2 Lyrical Luth and Gazebo Harmonic.
+              </p>
+              <div className="flex flex-wrap gap-1.5 mt-auto">
+                {['ROS2', 'LLM', 'Gazebo', 'Python', 'Robotics'].map((t) => (
+                  <span key={t} className="font-mono text-xs text-accent-blue/70 border border-accent-blue/20 px-1.5 py-0.5">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </Card>
+          </Link>
         </div>
 
         <div className="mt-6">
@@ -415,9 +421,9 @@ function Index() {
           {[
             { label: 'Embedded C/C++', icon: '[C]' },
             { label: 'PCB Design', icon: '[P]' },
-            { label: 'FPGA / Verilog', icon: '[F]' },
-            { label: 'React / TS', icon: '[R]' },
-            { label: 'Systems Design', icon: '[S]' },
+            { label: 'Edge AI / LLMs', icon: '[A]' },
+            { label: 'React / Three.js', icon: '[R]' },
+            { label: 'ROS2 / Robotics', icon: '[S]' },
             { label: '3D Fabrication', icon: '[3D]' },
           ].map((s) => (
             <div

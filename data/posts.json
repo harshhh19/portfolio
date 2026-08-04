@@ -1,16 +1,16 @@
 [
   {
     "slug": "hello-world",
-    "title": "Hello World: Boot sequence initiated",
-    "created_at": "2026-07-04T12:00:00Z",
-    "summary": "Testing the new portfolio and transmission system.",
-    "content": "Initiate transmission sequence...\n\nWelcome to the new system."
+    "title": "Boot Sequence Initiated: Welcome to the Logs",
+    "created_at": "2026-07-24T12:00:00Z",
+    "summary": "Initiating the primary engineering transmission system.",
+    "content": "This is where I'll be posting project details, deep-dive hardware build logs, cybersecurity research, robotics developments, and random tech thoughts.\n\nStay tuned for incoming transmissions."
   },
   {
-    "slug": "building-the-cyberdeck",
-    "title": "Building a Cyberdeck from Scratch",
-    "created_at": "2026-06-15T09:30:00Z",
-    "summary": "A deep dive into the mechanical and electrical design of my latest custom hardware project.",
-    "content": "This is a log about building the cyberdeck. I designed the PCBs using KiCad and 3D printed the enclosure."
+    "slug": "establishing-connection",
+    "title": "Establishing Connection: Network Links",
+    "created_at": "2026-07-24T12:15:00Z",
+    "summary": "My primary communication channels and open-source repositories.",
+    "content": "Looking to collaborate on Edge AI, Robotics, or Embedded Systems?\n\nConnect with me across the network:\n\n- **LinkedIn**: [linkedin.com/in/harsh-singh-chouhan-4626302a6](https://www.linkedin.com/in/harsh-singh-chouhan-4626302a6)\n- **GitHub**: [github.com/harshhh19](https://github.com/harshhh19)\n- **Email**: harshsinghchouhan1595@gmail.com"
   }
 ]

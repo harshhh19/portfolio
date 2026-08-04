@@ -177,6 +177,39 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ─── 3D Perspective Grid Room (Side Walls Only) ─── */
+.shell-grid::before, .shell-grid::after {
+  content: '';
+  position: fixed;
+  z-index: -2;
+  top: 50%; left: 50%;
+  width: 100vmax; height: 100vmax;
+  margin-top: -50vmax; margin-left: -50vmax;
+  background-image: 
+    linear-gradient(var(--color-accent-rust) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--color-accent-rust) 1.5px, transparent 1.5px);
+  background-size: 60px 60px;
+  opacity: 0.35;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+/* Left Wall */
+.shell-grid::before {
+  clip-path: polygon(0 0, 0 100%, 50% 50%);
+  transform: perspective(800px) rotateY(75deg);
+  background-position: calc(50% - (var(--scroll-y, 0px) * 0.1)) center;
+}
+
+/* Right Wall */
+.shell-grid::after {
+  clip-path: polygon(100% 0, 100% 100%, 50% 50%);
+  transform: perspective(800px) rotateY(-75deg);
+  background-position: calc(50% + (var(--scroll-y, 0px) * 0.1)) center;
 }
 
 .shell-center {
@@ -184,6 +217,10 @@ body {
   width: 100%;
   margin: 0 auto;
   padding: 2.5rem 1.5rem 4rem;
+  background-color: var(--color-background);
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 50px 40px var(--color-background);
 }
 
 /* ─── Dashed Guidelines ─── */
@@ -569,4 +606,26 @@ body {
   font-size: 0.75rem;
   letter-spacing: 0.05em;
   background: var(--color-muted);
+}
+
+ /* ─── CRT OVERLAY ─── */
+@keyframes crt-flicker {
+  0% { opacity: 0.85; }
+  5% { opacity: 0.95; }
+  10% { opacity: 0.9; }
+  15% { opacity: 0.95; }
+  100% { opacity: 0.95; }
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    radial-gradient(circle at center, transparent 50%, rgba(0, 0, 0, 0.5) 120%);
+  background-size: 100% 4px, 100% 100%;
+  animation: crt-flicker 0.15s infinite;
 }

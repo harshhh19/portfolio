@@ -72,6 +72,15 @@ export const Route = createRootRoute({
 function RootComponent() {
   const { theme } = Route.useLoaderData()
 
+  React.useEffect(() => {
+    const handleScroll = () => {
+      document.documentElement.style.setProperty('--scroll-y', `${window.scrollY}px`)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
     <html lang="en" data-theme={theme.variant} className={theme.mode === 'dark' ? 'dark' : ''} suppressHydrationWarning>
       <head>
