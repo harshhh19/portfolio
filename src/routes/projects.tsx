@@ -4,6 +4,7 @@ import { DotMatrixText } from '../components/primitives/DotMatrixText'
 import { SectionLabel } from '../components/primitives/SectionLabel'
 import { Card } from '../components/primitives/Card'
 import { CyberButton } from '../components/primitives/CyberButton'
+import { ProjectBanner } from '../components/ProjectBanner'
 import { Plus, X } from 'lucide-react'
 
 type ProjectsSearch = {
@@ -71,6 +72,7 @@ function Projects() {
         ) : (
           displayedProjects.map((p) => (
             <Card key={p.id} className="flex flex-col h-full cursor-pointer hover:border-foreground/30 transition-colors" onClick={(e) => handleCardClick(e, p.id)}>
+              <ProjectBanner projectId={p.id} />
               <div className="mb-4 flex justify-between items-start">
                 <h3 className="font-display text-xl text-foreground">{p.title}</h3>
                 <span className="font-mono text-xs text-muted-foreground bg-muted px-2 py-1">

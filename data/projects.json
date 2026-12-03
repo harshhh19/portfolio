@@ -15,7 +15,7 @@
     "id": "smart-robotic-arm",
     "title": "Smart Robotic Arm (LLM/ROS2)",
     "date": "2026-06",
-    "summary": "A direct language-to-robot control pipeline integrating a local LLM (gemma2:4b via Ollama) with a simulated UR5e robotic arm using ROS2 Lyrical Luth and Gazebo Harmonic.",
+    "summary": "A direct language-to-robot control pipeline integrating a local LLM (gemma2:4b via Ollama) with a simulated UR5e robotic arm using ROS 2 Jazzy and Gazebo Harmonic.",
     "tags": [
       "ROS2",
       "LLM",

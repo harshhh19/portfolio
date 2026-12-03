@@ -17,7 +17,7 @@ function BlogIndex() {
   return (
     <div className="animate-in fade-in duration-500 pb-20">
       <DotMatrixText size="xl" as="h1" glow="blue" className="mb-12">
-        TRANSMISSIONS
+        TECHNICAL LOGS / BLOG
       </DotMatrixText>
 
       <div className="flex items-center justify-between mt-8">

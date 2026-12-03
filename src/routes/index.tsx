@@ -1,12 +1,14 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { createServerFn, useServerFn } from '@tanstack/react-start'
 import { useState, useEffect, useRef } from 'react'
+import { Github, Linkedin, FileText } from 'lucide-react'
 import { DotMatrixText } from '../components/primitives/DotMatrixText'
 import { TerminalCursor } from '../components/primitives/TerminalCursor'
 import { CyberButton } from '../components/primitives/CyberButton'
 import { SectionLabel } from '../components/primitives/SectionLabel'
 import { Divider } from '../components/primitives/Divider'
 import { Card } from '../components/primitives/Card'
+import { ProjectBanner } from '../components/ProjectBanner'
 
 export const Route = createFileRoute('/')(  {
   component: Index,
@@ -307,22 +309,48 @@ function Index() {
           </div>
         </div>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-wrap gap-4">
+        {/* CTA Buttons & Direct Links */}
+        <div className="flex flex-wrap items-center gap-4">
           <CyberButton href="/projects" variant="rust">
             VIEW PROJECTS →
           </CyberButton>
           <CyberButton href="/blog" variant="blue">
-            READ TRANSMISSIONS
+            TECHNICAL LOGS / BLOG
           </CyberButton>
+          <div className="flex items-center gap-2 sm:ml-2">
+            <a
+              href="https://github.com/harshhh19"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-foreground border border-foreground/15 hover:border-foreground/40 transition-colors no-underline"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/harsh-singh-chouhan-4626302a6"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-foreground border border-foreground/15 hover:border-foreground/40 transition-colors no-underline"
+            >
+              <Linkedin className="w-3.5 h-3.5" />
+              <span>LinkedIn</span>
+            </a>
+            <Link
+              to="/about"
+              aria-label="Resume and Background"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-accent-rust border border-foreground/15 hover:border-accent-rust/40 transition-colors no-underline"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Resume</span>
+            </Link>
+          </div>
         </div>
 
         {/* Status chips */}
         <div className="status-row">
-          <div className="status-chip">
-            <span className="status-chip__dot status-chip__dot--online" />
-            <span>Systems Online</span>
-          </div>
           <div className="status-chip">
             <span className="status-chip__dot status-chip__dot--accent" />
             <span>Open to Collaborate</span>
@@ -346,9 +374,14 @@ function Index() {
             I enjoy working across the entire stack.
           </p>
           <p className="text-muted-foreground leading-relaxed">
-            Welcome to my personal databank — part portfolio, part engineering log.
-            Explore my projects, read technical deep-dives, or get in touch for a collaboration.
+            This is my engineering portfolio and technical logbook.
+            Explore my hardware and robotics builds, read architecture deep-dives, or reach out for collaboration.
           </p>
+          <div className="inline-flex items-center gap-2.5 px-3 py-1.5 border border-accent-rust/25 bg-accent-rust/[0.04] font-mono text-xs text-foreground/90">
+            <span className="w-2 h-2 rounded-full bg-accent-rust animate-pulse" />
+            <span className="text-muted-foreground uppercase">Currently working on:</span>
+            <span>Autonomous Mobile Robot (Jetson Nano + ROS 2)</span>
+          </div>
         </div>
       </section>
 
@@ -360,6 +393,7 @@ function Index() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-2 stagger-fade-in">
           <Link to="/project/$id" params={{ id: 'natanz-simulation' }} className="block outline-none focus:ring-1 focus:ring-accent-rust focus:ring-offset-2 focus:ring-offset-background">
             <Card className="group h-full cursor-pointer hover:bg-foreground/[0.02]">
+              <ProjectBanner projectId="natanz-simulation" />
               <div className="flex items-start justify-between mb-3">
                 <h3 className="font-display text-sm text-foreground group-hover:text-accent-rust transition-colors leading-relaxed">
                   NATANZ CENTRIFUGE SIMULATION
@@ -368,8 +402,11 @@ function Index() {
                   2026
                 </span>
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                 A 3-tier cyber-physical testbed modeling a Stuxnet-class vulnerability in a uranium enrichment plant. Features a physics backend, stateless PLC relay, and a React/Three.js frontend dashboard.
+              </p>
+              <p className="font-mono text-[11px] text-foreground/80 border-l-2 border-accent-rust/50 pl-2.5 mb-4">
+                Architecture: Stateless PLC relay decouples 60Hz rotor physics from WebGL telemetry &amp; fault injection.
               </p>
               <div className="flex flex-wrap gap-1.5 mt-auto">
                 {['React', 'Three.js', 'Cybersecurity', 'Web'].map((t) => (
@@ -383,6 +420,7 @@ function Index() {
 
           <Link to="/project/$id" params={{ id: 'smart-robotic-arm' }} className="block outline-none focus:ring-1 focus:ring-accent-blue focus:ring-offset-2 focus:ring-offset-background">
             <Card className="group h-full cursor-pointer hover:bg-foreground/[0.02]">
+              <ProjectBanner projectId="smart-robotic-arm" />
               <div className="flex items-start justify-between mb-3">
                 <h3 className="font-display text-sm text-foreground group-hover:text-accent-blue transition-colors leading-relaxed">
                   SMART ROBOTIC ARM (LLM/ROS2)
@@ -391,8 +429,11 @@ function Index() {
                   2026
                 </span>
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                A direct language-to-robot control pipeline integrating a local LLM (gemma2:4b via Ollama) with a simulated UR5e robotic arm using ROS2 Lyrical Luth and Gazebo Harmonic.
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                A direct language-to-robot control pipeline integrating a local LLM (gemma2:4b via Ollama) with a simulated UR5e robotic arm using ROS 2 Jazzy and Gazebo Harmonic.
+              </p>
+              <p className="font-mono text-[11px] text-foreground/80 border-l-2 border-accent-blue/50 pl-2.5 mb-4">
+                Impact: Schema-validated JSON joint-space targets prevent invalid LLM trajectories before MoveIt2 execution.
               </p>
               <div className="flex flex-wrap gap-1.5 mt-auto">
                 {['ROS2', 'LLM', 'Gazebo', 'Python', 'Robotics'].map((t) => (
@@ -414,29 +455,42 @@ function Index() {
 
       <Divider />
 
-      {/* ════════════ QUICK LINKS / CAPABILITIES ════════════ */}
+      {/* ════════════ CAPABILITIES ════════════ */}
       <section className="py-10">
         <SectionLabel number="03" label="CAPABILITIES" />
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-2 stagger-fade-in">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2 stagger-fade-in">
           {[
-            { label: 'Embedded C/C++', icon: '[C]' },
-            { label: 'PCB Design', icon: '[P]' },
-            { label: 'Edge AI / LLMs', icon: '[A]' },
-            { label: 'React / Three.js', icon: '[R]' },
-            { label: 'ROS2 / Robotics', icon: '[S]' },
-            { label: '3D Fabrication', icon: '[3D]' },
-          ].map((s) => (
+            {
+              title: 'Firmware & Silicon',
+              accent: 'border-accent-rust/30 text-accent-rust',
+              items: ['Embedded C/C++', 'FreeRTOS', 'STM32 / ESP32', 'Verilog (Vivado)', 'KiCad PCB'],
+            },
+            {
+              title: 'Robotics & Simulation',
+              accent: 'border-accent-blue/30 text-accent-blue',
+              items: ['ROS 2 (Jazzy/Humble)', 'Gazebo Harmonic', 'MoveIt2', 'SLAM / Nav2', 'EKF Sensor Fusion'],
+            },
+            {
+              title: 'Edge AI & Visualization',
+              accent: 'border-accent-red/30 text-accent-red',
+              items: ['Local LLMs (Ollama)', 'PyTorch', 'React / TypeScript', 'Three.js / WebGL', 'Python'],
+            },
+          ].map((cluster) => (
             <div
-              key={s.label}
-              className="
-                flex items-center gap-3 px-4 py-3
-                border border-foreground/10 bg-foreground/[0.02]
-                hover:border-accent-rust/40 hover:bg-foreground/[0.04]
-                transition-all duration-200 cursor-default group
-              "
+              key={cluster.title}
+              className="p-4 border border-foreground/10 bg-foreground/[0.02] hover:border-foreground/25 transition-colors"
             >
-              <span className="text-accent-rust/60 text-base group-hover:text-accent-rust transition-colors">{s.icon}</span>
-              <span className="font-mono text-xs uppercase tracking-wider text-foreground/80">{s.label}</span>
+              <h3 className={`font-mono text-xs uppercase tracking-wider pb-2 mb-3 border-b ${cluster.accent}`}>
+                {cluster.title}
+              </h3>
+              <ul className="space-y-1.5 font-mono text-xs text-muted-foreground">
+                {cluster.items.map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <span className="text-foreground/40">›</span>
+                    <span className="text-foreground/85">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

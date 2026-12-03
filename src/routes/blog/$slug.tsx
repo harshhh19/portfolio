@@ -46,7 +46,7 @@ function BlogPost() {
     <article className="animate-in fade-in duration-500 pb-20 max-w-[65ch]">
       <div className="flex justify-between items-center mb-8">
         <Link to="/blog" className="font-mono text-xs text-muted-foreground hover:text-accent-blue uppercase tracking-widest no-underline inline-block">
-          &larr; BACK TO TRANSMISSIONS
+          &larr; BACK TO BLOG
         </Link>
         {import.meta.env.DEV && (
           <div className="flex gap-4">
