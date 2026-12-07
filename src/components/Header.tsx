@@ -31,7 +31,7 @@ export function Header() {
   }
 
   return (
-    <header className="relative flex items-center justify-between py-5 border-b border-dashed border-foreground/10 mb-10">
+    <header className="relative flex items-center justify-between py-4 border-b border-foreground/15 mb-10">
       {/* Monogram */}
       <Link to="/" className="no-underline">
         <DotMatrixText size="sm" glow="rust" as="span">
@@ -52,8 +52,8 @@ export function Header() {
               key={link.to}
               to={link.to}
               className={`
-                font-mono text-[10px] uppercase tracking-[0.14em]
-                px-2.5 py-1.5 no-underline transition-all duration-150
+                font-mono text-[11px] uppercase tracking-[0.12em]
+                px-2.5 py-1.5 no-underline transition-colors duration-150
                 ${isActive
                   ? 'text-accent-rust bg-accent-rust/[0.06]'
                   : 'text-muted-foreground hover:text-foreground hover:bg-foreground/[0.03]'

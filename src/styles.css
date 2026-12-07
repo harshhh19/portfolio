@@ -11,9 +11,9 @@
   --color-muted: oklch(92% 0.008 80);              /* faded paper */
   --color-muted-foreground: oklch(55% 0.015 60);   /* muted text */
 
-  --color-accent-rust: oklch(58% 0.16 42);         /* #c8461a rust orange */
-  --color-accent-red: oklch(62% 0.24 27);          /* #e60000 bright red */
-  --color-accent-blue: oklch(52% 0.24 265);        /* #1a5fff bright blue */
+  --color-accent-rust: #E64800;         /* signal rust (light) */
+  --color-accent-red: oklch(62% 0.24 27);
+  --color-accent-blue: #1D4ED8;        /* signal blue (light) */
 
   --color-pcb-green: oklch(42% 0.12 155);          /* breadboard base */
   --color-copper: oklch(62% 0.10 60);              /* traces/pads */
@@ -36,15 +36,17 @@
 
   /* ─── Spacing / Layout ─── */
   --rail-width: 220px;
-  --content-max-w: 900px;
+  --content-max-w: 1152px;
   --mobile-bar-h: 40px;
 }
 
 html.dark {
-  --color-background: #050505;
-  --color-foreground: #f4f4f5;
-  --color-muted: #171717;
-  --color-muted-foreground: #a1a1aa;
+  --color-background: #0E0F10;
+  --color-foreground: #F2F2EE;
+  --color-muted: #1C1E21;
+  --color-muted-foreground: #8E9299;
+  --color-accent-rust: #FF5500;
+  --color-accent-blue: #3B82F6;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -181,55 +183,36 @@ body {
   overflow-x: hidden;
 }
 
-/* ─── 3D Perspective Grid Room (Side Walls Only) ─── */
-.shell-grid::before, .shell-grid::after {
-  content: '';
-  position: fixed;
-  z-index: -2;
-  top: 50%; left: 50%;
-  width: 100vmax; height: 100vmax;
-  margin-top: -50vmax; margin-left: -50vmax;
-  background-image: 
-    linear-gradient(var(--color-accent-rust) 1.5px, transparent 1.5px),
-    linear-gradient(90deg, var(--color-accent-rust) 1.5px, transparent 1.5px);
-  background-size: 60px 60px;
-  opacity: 0.35;
-  pointer-events: none;
-  transform-origin: center center;
-}
-
-/* Left Wall */
-.shell-grid::before {
-  clip-path: polygon(0 0, 0 100%, 50% 50%);
-  transform: perspective(800px) rotateY(75deg);
-  background-position: calc(50% - (var(--scroll-y, 0px) * 0.1)) center;
-}
-
-/* Right Wall */
-.shell-grid::after {
-  clip-path: polygon(100% 0, 100% 100%, 50% 50%);
-  transform: perspective(800px) rotateY(-75deg);
-  background-position: calc(50% + (var(--scroll-y, 0px) * 0.1)) center;
+/* ─── Layout Shell (Teenage Engineering / Nothing 1px Hairline Frame) ─── */
+.shell-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  position: relative;
 }
 
 .shell-center {
   max-width: var(--content-max-w);
   width: 100%;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem 4rem;
+  padding: 2rem 1.25rem 4rem;
   background-color: var(--color-background);
   position: relative;
-  z-index: 1;
-  box-shadow: 0 0 50px 40px var(--color-background);
 }
 
-/* ─── Dashed Guidelines ─── */
+@media (min-width: 640px) {
+  .shell-center {
+    padding: 2.5rem 2rem 4rem;
+  }
+}
+
+/* ─── Hairline Guidelines ─── */
 .shell-guideline-left {
-  border-left: 1px dashed oklch(55% 0.015 60 / 0.2);
+  border-left: 1px solid oklch(55% 0.015 60 / 0.16);
 }
 
 .shell-guideline-right {
-  border-right: 1px dashed oklch(55% 0.015 60 / 0.2);
+  border-right: 1px solid oklch(55% 0.015 60 / 0.16);
 }
 
 /* ═══════════════════════════════════════════════════════

@@ -223,39 +223,90 @@ function Index() {
 
   return (
     <div>
-      {/* ════════════ HERO ════════════ */}
-      <section className="hero-section">
-        {/* Accent tag above name */}
-        <div className="flex items-center gap-3 mb-6">
-          <span
-            className="inline-block w-8 h-0.5 bg-accent-rust"
-            style={{ boxShadow: '0 0 8px oklch(58% 0.16 42 / 0.4)' }}
-          />
-          <span className="font-mono text-xs text-accent-rust uppercase tracking-[0.2em]">
-            Portfolio v1.0
-          </span>
+      {/* ════════════ HERO (Asymmetric Split) ════════════ */}
+      <section className="py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
+        <div>
+          {/* Accent tag above name */}
+          <div className="flex items-center gap-3 mb-5">
+            <span className="inline-block w-8 h-0.5 bg-accent-rust" />
+            <span className="font-display text-[10px] text-accent-rust uppercase tracking-[0.16em]">
+              SYS_READY // HARSH_OS
+            </span>
+          </div>
+
+          {/* Main name */}
+          <div className="hero-title-wrapper">
+            <DotMatrixText size="2xl" as="h1" glow="rust">
+              HARSH
+            </DotMatrixText>
+          </div>
+
+          {/* Subtitle */}
+          <div className="flex items-center gap-3 mb-8">
+            <h2 className="font-mono text-muted-foreground text-xs uppercase tracking-[0.16em] leading-relaxed">
+              <span className="text-accent-rust">{'>'}</span> Embedded &amp; Edge AI Engineer
+              <span className="text-muted-foreground/40 mx-1.5">|</span>
+              <span className="text-accent-blue">{'>'}</span> Researcher
+              <span className="text-muted-foreground/40 mx-1.5">|</span>
+              <span className="text-accent-red">{'>'}</span> Maker
+            </h2>
+          </div>
+
+          {/* CTA Buttons & Direct Links */}
+          <div className="flex flex-wrap items-center gap-3 mb-6">
+            <CyberButton href="/projects" variant="rust">
+              VIEW PROJECTS →
+            </CyberButton>
+            <CyberButton href="/blog" variant="blue">
+              TECHNICAL LOGS / BLOG
+            </CyberButton>
+            <div className="flex items-center gap-2">
+              <a
+                href="https://github.com/harshhh19"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-foreground border border-foreground/15 hover:border-foreground/40 transition-colors no-underline"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/harsh-singh-chouhan-4626302a6"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-foreground border border-foreground/15 hover:border-foreground/40 transition-colors no-underline"
+              >
+                <Linkedin className="w-3.5 h-3.5" />
+                <span>LinkedIn</span>
+              </a>
+              <Link
+                to="/about"
+                aria-label="Resume and Background"
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-accent-rust border border-foreground/15 hover:border-accent-rust/40 transition-colors no-underline"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Resume</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Status chips */}
+          <div className="status-row">
+            <div className="status-chip">
+              <span className="status-chip__dot status-chip__dot--accent" />
+              <span>Open to Collaborate</span>
+            </div>
+            <div className="status-chip">
+              <span className="status-chip__dot" style={{ background: 'var(--color-accent-blue)' }} />
+              <span>Based in India</span>
+            </div>
+          </div>
         </div>
 
-        {/* Main name */}
-        <div className="hero-title-wrapper">
-          <DotMatrixText size="2xl" as="h1" glow="rust">
-            HARSH
-          </DotMatrixText>
-        </div>
-
-        {/* Subtitle with LED indicators */}
-        <div className="flex items-center gap-3 mb-10">
-          <h2 className="font-mono text-muted-foreground text-xs uppercase tracking-[0.18em] leading-relaxed">
-            <span className="text-accent-rust">{'>'}</span> Embedded & Edge AI Engineer
-            <span className="text-muted-foreground/40 mx-1.5">|</span>
-            <span className="text-accent-blue">{'>'}</span> Researcher
-            <span className="text-muted-foreground/40 mx-1.5">|</span>
-            <span className="text-accent-red">{'>'}</span> Maker
-          </h2>
-        </div>
-
-        {/* Terminal block */}
-        <div className="terminal-block h-[400px] flex flex-col" onClick={handleTerminalClick}>
+        {/* Compact Terminal block */}
+        <div className="terminal-block h-[320px] flex flex-col !mb-0 !max-w-none" onClick={handleTerminalClick}>
           <div className="terminal-header shrink-0 z-20 pb-2 mb-2 border-b border-white/10">
             <span className="terminal-dot terminal-dot--red" />
             <span className="terminal-dot terminal-dot--yellow" />
@@ -304,60 +355,8 @@ function Index() {
                 </div>
               </div>
             )}
-            <div className="shrink-0 h-[30px]" />
+            <div className="shrink-0 h-8" />
             </div>
-          </div>
-        </div>
-
-        {/* CTA Buttons & Direct Links */}
-        <div className="flex flex-wrap items-center gap-4">
-          <CyberButton href="/projects" variant="rust">
-            VIEW PROJECTS →
-          </CyberButton>
-          <CyberButton href="/blog" variant="blue">
-            TECHNICAL LOGS / BLOG
-          </CyberButton>
-          <div className="flex items-center gap-2 sm:ml-2">
-            <a
-              href="https://github.com/harshhh19"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-foreground border border-foreground/15 hover:border-foreground/40 transition-colors no-underline"
-            >
-              <Github className="w-3.5 h-3.5" />
-              <span>GitHub</span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/harsh-singh-chouhan-4626302a6"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-foreground border border-foreground/15 hover:border-foreground/40 transition-colors no-underline"
-            >
-              <Linkedin className="w-3.5 h-3.5" />
-              <span>LinkedIn</span>
-            </a>
-            <Link
-              to="/about"
-              aria-label="Resume and Background"
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-accent-rust border border-foreground/15 hover:border-accent-rust/40 transition-colors no-underline"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Resume</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* Status chips */}
-        <div className="status-row">
-          <div className="status-chip">
-            <span className="status-chip__dot status-chip__dot--accent" />
-            <span>Open to Collaborate</span>
-          </div>
-          <div className="status-chip">
-            <span className="status-chip__dot" style={{ background: 'var(--color-accent-blue)', boxShadow: '0 0 6px oklch(52% 0.24 265 / 0.5)' }} />
-            <span>Based in India</span>
           </div>
         </div>
       </section>
@@ -378,7 +377,7 @@ function Index() {
             Explore my hardware and robotics builds, read architecture deep-dives, or reach out for collaboration.
           </p>
           <div className="inline-flex items-center gap-2.5 px-3 py-1.5 border border-accent-rust/25 bg-accent-rust/[0.04] font-mono text-xs text-foreground/90">
-            <span className="w-2 h-2 rounded-full bg-accent-rust animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-accent-rust" />
             <span className="text-muted-foreground uppercase">Currently working on:</span>
             <span>Autonomous Mobile Robot (Jetson Nano + ROS 2)</span>
           </div>

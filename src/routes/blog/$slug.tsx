@@ -43,7 +43,7 @@ function BlogPost() {
   }
 
   return (
-    <article className="animate-in fade-in duration-500 pb-20 max-w-[65ch]">
+    <article className="animate-in fade-in duration-500 pb-20 max-w-4xl mx-auto">
       <div className="flex justify-between items-center mb-8">
         <Link to="/blog" className="font-mono text-xs text-muted-foreground hover:text-accent-blue uppercase tracking-widest no-underline inline-block">
           &larr; BACK TO BLOG
@@ -68,9 +68,9 @@ function BlogPost() {
           })} 
           className="mb-6"
         />
-        <DotMatrixText size="xl" as="h1" glow="blue">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
           {post.title}
-        </DotMatrixText>
+        </h1>
       </header>
       
       <Divider />
