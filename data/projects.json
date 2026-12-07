@@ -18,18 +18,6 @@
     "body": "## Overview\n\nA production-grade, Sim-to-Real autonomous mobile robot (`amr-dev`) where a single Xacro URDF and single ROS 2 launch file (`amr.launch.py`) toggle cleanly between **Gazebo Harmonic** (`gz_ros2_control`) and **physical/virtual SocketCAN** (`amr_hardware/SocketCanSystemInterface`) while running the exact same EKF, `twist_mux`, safety supervisor, SLAM, and Nav2 stack.\n\n## Verified Metrics\n\n- **50 Hz** `robot_localization` EKF + `ros2_control` loop\n- **200 Hz** ESP32 Core 1 PID + hardware PCNT 4x quadrature encoders\n- **64 / 64** Maze cells mapped (`12.8 m × 12.8 m` arena, `0` blacklisted goals, `18` frontier goals)\n- **< 100 ms** Hardware E-STOP latch on LiDAR `/scan` drop or CAN bus fault\n\n## 4-Layer System Architecture\n\n1. **Embedded Real-Time Control (`firmware/esp32_amr_mcu`)**: Dual-core FreeRTOS pinning CAN/TWAI (`500 kbps`, `100 Hz`) to Core 0 and `200 Hz` PID + `20 kHz` LEDC PWM to Core 1, guarded by a `150 ms` CAN watchdog and `500 ms` Task Watchdog.\n2. **SocketCAN `ros2_control` Plugin (`amr_hardware`)**: Lock-free `50 Hz` `SystemInterface` using 8-byte little-endian CAN frames (`0x101` cmd, `0x201` vel/status, `0x202` 32-bit wheel pos) plus a `vcan0` virtual plant with live fault injection.\n3. **Lifecycle Safety Supervisor (`amr_safety`)**: `10 Hz` `LifecycleNode` monitoring LiDAR timeout (`0.5 s`), EKF covariance divergence (`> 0.5`), wheel slip (`> 0.35 rad/s` for `400 ms`), and CAN diagnostics—latching `/safety/estop` at `twist_mux` priority `255`.\n4. **Autonomous Maze Frontier Exploration (`amr_bringup`)**: Vectorized NumPy + BFS frontier detector with `0.30 m` wall clearance, `visited_goals` deduplication, and automatic `map_saver_cli` persistence.\n\n## Full Engineering Vault\n\nExplore the complete 25+ note architecture vault (Infrastructure, Firmware & CAN, Navigation & SLAM, Safety & Diagnostics, and Verification Logs) in the [AMR Obsidian Vault](/portfolio/blog/amr-vault)."
   },
   {
-    "id": "natanz-simulation",
-    "title": "Natanz Centrifuge Simulation",
-    "date": "2026-06",
-    "summary": "A 3-tier cyber-physical testbed modeling a Stuxnet-class vulnerability in a uranium enrichment plant. Features a physics backend, stateless PLC relay, and a React/Three.js frontend dashboard.",
-    "tags": [
-      "React",
-      "Three.js",
-      "Cybersecurity",
-      "Web"
-    ]
-  },
-  {
     "id": "smart-robotic-arm",
     "title": "Smart Robotic Arm (LLM/ROS2)",
     "date": "2026-06",
@@ -40,6 +28,19 @@
       "Gazebo",
       "Python",
       "Robotics"
+    ],
+    "github": "https://github.com/harshhh19/6-DOF-arm-"
+  },
+  {
+    "id": "natanz-simulation",
+    "title": "Natanz Centrifuge Simulation",
+    "date": "2026-06",
+    "summary": "A 3-tier cyber-physical testbed modeling a Stuxnet-class vulnerability in a uranium enrichment plant. Features a physics backend, stateless PLC relay, and a React/Three.js frontend dashboard.",
+    "tags": [
+      "React",
+      "Three.js",
+      "Cybersecurity",
+      "Web"
     ]
   },
   {
