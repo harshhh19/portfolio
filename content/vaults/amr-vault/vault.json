@@ -1,0 +1,11 @@
+{
+  "title": "AMR Autonomous Mobile Robot Vault",
+  "description": "Complete engineering documentation for the ROS 2, Jetson Nano, ESP32 FreeRTOS, SocketCAN, and Nav2 autonomous mobile robot.",
+  "status": "active",
+  "tags": ["robotics", "ros2", "embedded", "slam"],
+  "stack": ["ROS 2", "Jetson Nano", "ESP32", "FreeRTOS", "Nav2", "SocketCAN"],
+  "entryNote": "00_Dashboard_MOC",
+  "repoUrl": "https://github.com/harshhh19",
+  "projectSlug": "autonomous-vehicle",
+  "order": 1
+}

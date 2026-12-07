@@ -20,9 +20,10 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as ProjectIdRouteImport } from './routes/project.$id'
 import { Route as BlogPage_1RouteImport } from './routes/blog/page_1'
 import { Route as BlogPage1RouteImport } from './routes/blog/page1'
-import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as AdminWriteProjectRouteImport } from './routes/admin/write-project'
 import { Route as AdminWriteRouteImport } from './routes/admin/write'
+import { Route as BlogVaultIdIndexRouteImport } from './routes/blog/$vaultId/index'
+import { Route as BlogVaultIdSlugRouteImport } from './routes/blog/$vaultId/$slug'
 import { Route as AdminEditProjectIdRouteImport } from './routes/admin/edit-project/$id'
 import { Route as AdminEditPostSlugRouteImport } from './routes/admin/edit-post/$slug'
 
@@ -81,11 +82,6 @@ const BlogPage1Route = BlogPage1RouteImport.update({
   path: '/blog/page1',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminWriteProjectRoute = AdminWriteProjectRouteImport.update({
   id: '/write-project',
   path: '/write-project',
@@ -95,6 +91,16 @@ const AdminWriteRoute = AdminWriteRouteImport.update({
   id: '/write',
   path: '/write',
   getParentRoute: () => AdminRoute,
+} as any)
+const BlogVaultIdIndexRoute = BlogVaultIdIndexRouteImport.update({
+  id: '/blog/$vaultId/',
+  path: '/blog/$vaultId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogVaultIdSlugRoute = BlogVaultIdSlugRouteImport.update({
+  id: '/blog/$vaultId/$slug',
+  path: '/blog/$vaultId/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminEditProjectIdRoute = AdminEditProjectIdRouteImport.update({
   id: '/edit-project/$id',
@@ -116,7 +122,6 @@ export interface FileRoutesByFullPath {
   '/skills': typeof SkillsRoute
   '/admin/write': typeof AdminWriteRoute
   '/admin/write-project': typeof AdminWriteProjectRoute
-  '/blog/$slug': typeof BlogSlugRoute
   '/blog/page1': typeof BlogPage1Route
   '/blog/page_1': typeof BlogPage_1Route
   '/project/$id': typeof ProjectIdRoute
@@ -124,6 +129,8 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/admin/edit-post/$slug': typeof AdminEditPostSlugRoute
   '/admin/edit-project/$id': typeof AdminEditProjectIdRoute
+  '/blog/$vaultId/$slug': typeof BlogVaultIdSlugRoute
+  '/blog/$vaultId/': typeof BlogVaultIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -133,7 +140,6 @@ export interface FileRoutesByTo {
   '/skills': typeof SkillsRoute
   '/admin/write': typeof AdminWriteRoute
   '/admin/write-project': typeof AdminWriteProjectRoute
-  '/blog/$slug': typeof BlogSlugRoute
   '/blog/page1': typeof BlogPage1Route
   '/blog/page_1': typeof BlogPage_1Route
   '/project/$id': typeof ProjectIdRoute
@@ -141,6 +147,8 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/admin/edit-post/$slug': typeof AdminEditPostSlugRoute
   '/admin/edit-project/$id': typeof AdminEditProjectIdRoute
+  '/blog/$vaultId/$slug': typeof BlogVaultIdSlugRoute
+  '/blog/$vaultId': typeof BlogVaultIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -152,7 +160,6 @@ export interface FileRoutesById {
   '/skills': typeof SkillsRoute
   '/admin/write': typeof AdminWriteRoute
   '/admin/write-project': typeof AdminWriteProjectRoute
-  '/blog/$slug': typeof BlogSlugRoute
   '/blog/page1': typeof BlogPage1Route
   '/blog/page_1': typeof BlogPage_1Route
   '/project/$id': typeof ProjectIdRoute
@@ -160,6 +167,8 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/admin/edit-post/$slug': typeof AdminEditPostSlugRoute
   '/admin/edit-project/$id': typeof AdminEditProjectIdRoute
+  '/blog/$vaultId/$slug': typeof BlogVaultIdSlugRoute
+  '/blog/$vaultId/': typeof BlogVaultIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -172,7 +181,6 @@ export interface FileRouteTypes {
     | '/skills'
     | '/admin/write'
     | '/admin/write-project'
-    | '/blog/$slug'
     | '/blog/page1'
     | '/blog/page_1'
     | '/project/$id'
@@ -180,6 +188,8 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/admin/edit-post/$slug'
     | '/admin/edit-project/$id'
+    | '/blog/$vaultId/$slug'
+    | '/blog/$vaultId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -189,7 +199,6 @@ export interface FileRouteTypes {
     | '/skills'
     | '/admin/write'
     | '/admin/write-project'
-    | '/blog/$slug'
     | '/blog/page1'
     | '/blog/page_1'
     | '/project/$id'
@@ -197,6 +206,8 @@ export interface FileRouteTypes {
     | '/blog'
     | '/admin/edit-post/$slug'
     | '/admin/edit-project/$id'
+    | '/blog/$vaultId/$slug'
+    | '/blog/$vaultId'
   id:
     | '__root__'
     | '/'
@@ -207,7 +218,6 @@ export interface FileRouteTypes {
     | '/skills'
     | '/admin/write'
     | '/admin/write-project'
-    | '/blog/$slug'
     | '/blog/page1'
     | '/blog/page_1'
     | '/project/$id'
@@ -215,6 +225,8 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/admin/edit-post/$slug'
     | '/admin/edit-project/$id'
+    | '/blog/$vaultId/$slug'
+    | '/blog/$vaultId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -224,11 +236,12 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRoute
   SkillsRoute: typeof SkillsRoute
-  BlogSlugRoute: typeof BlogSlugRoute
   BlogPage1Route: typeof BlogPage1Route
   BlogPage_1Route: typeof BlogPage_1Route
   ProjectIdRoute: typeof ProjectIdRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  BlogVaultIdSlugRoute: typeof BlogVaultIdSlugRoute
+  BlogVaultIdIndexRoute: typeof BlogVaultIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -310,13 +323,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogPage1RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/blog/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin/write-project': {
       id: '/admin/write-project'
       path: '/write-project'
@@ -330,6 +336,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/write'
       preLoaderRoute: typeof AdminWriteRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/blog/$vaultId/': {
+      id: '/blog/$vaultId/'
+      path: '/blog/$vaultId'
+      fullPath: '/blog/$vaultId/'
+      preLoaderRoute: typeof BlogVaultIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$vaultId/$slug': {
+      id: '/blog/$vaultId/$slug'
+      path: '/blog/$vaultId/$slug'
+      fullPath: '/blog/$vaultId/$slug'
+      preLoaderRoute: typeof BlogVaultIdSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/edit-project/$id': {
       id: '/admin/edit-project/$id'
@@ -373,11 +393,12 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRoute,
   SkillsRoute: SkillsRoute,
-  BlogSlugRoute: BlogSlugRoute,
   BlogPage1Route: BlogPage1Route,
   BlogPage_1Route: BlogPage_1Route,
   ProjectIdRoute: ProjectIdRoute,
   BlogIndexRoute: BlogIndexRoute,
+  BlogVaultIdSlugRoute: BlogVaultIdSlugRoute,
+  BlogVaultIdIndexRoute: BlogVaultIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

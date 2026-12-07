@@ -1,0 +1,9 @@
+{
+  "title": "General Engineering & Systems Notes",
+  "description": "Cross-project notes on embedded UART protocols, edge compute, and manipulator LLM pipelines.",
+  "status": "active",
+  "tags": ["embedded", "systems", "llm"],
+  "stack": ["ROS 2 Jazzy", "Ollama", "UART", "Jetson"],
+  "entryNote": "logs/welcome",
+  "order": 2
+}

@@ -36,7 +36,7 @@
 
   /* ─── Spacing / Layout ─── */
   --rail-width: 220px;
-  --content-max-w: 1152px;
+  --content-max-w: 100%;
   --mobile-bar-h: 40px;
 }
 
@@ -192,17 +192,16 @@ body {
 }
 
 .shell-center {
-  max-width: var(--content-max-w);
   width: 100%;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
+  margin: 0;
+  padding: 1.5rem 1rem 3rem;
   background-color: var(--color-background);
   position: relative;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .shell-center {
-    padding: 2.5rem 2rem 4rem;
+    padding: 2rem 2rem 3rem;
   }
 }
 
@@ -511,30 +510,51 @@ body {
   font-style: italic;
 }
 
-.prose-cyber code {
+.prose-cyber :not(pre) > code {
+  display: inline;
   font-family: var(--font-mono);
-  background: var(--color-muted);
-  padding: 0.125em 0.375em;
-  border-radius: 2px;
+  background: #f4f4f6;
+  color: #18181b;
+  border: 1px solid #d4d4d8;
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
   font-size: 0.875em;
 }
 
+html.dark .prose-cyber :not(pre) > code {
+  background: #141418;
+  color: #e4e4e7;
+  border-color: #27272a;
+}
+
 .prose-cyber pre {
-  background: var(--color-foreground);
-  color: var(--color-oled-green);
+  width: 100%;
+  max-width: 100%;
+  background: #f4f4f6;
+  color: #18181b;
   padding: 1rem 1.25rem;
   overflow-x: auto;
-  border: 1px solid var(--color-muted);
+  border: 1px solid #d4d4d8;
   font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.6;
-  margin: 1.5em 0;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre;
+  margin: 0;
+}
+
+html.dark .prose-cyber pre {
+  background: #0c0c0f;
+  color: #e4e4e7;
+  border-color: #27272a;
 }
 
 .prose-cyber pre code {
+  display: block;
   background: none;
+  border: none;
   padding: 0;
   color: inherit;
+  white-space: pre;
 }
 
 .prose-cyber blockquote {

@@ -1,56 +1,70 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { getPosts } from '../../lib/db'
-import { DotMatrixText } from '../../components/primitives/DotMatrixText'
-import { SectionLabel } from '../../components/primitives/SectionLabel'
-import { Card } from '../../components/primitives/Card'
-import { CyberButton } from '../../components/primitives/CyberButton'
-import { Plus } from 'lucide-react'
+import { ArrowUpRight, FolderGit2, Layers } from 'lucide-react'
+import { VAULTS } from '../../lib/vault'
 
 export const Route = createFileRoute('/blog/')({
-  loader: () => getPosts(),
-  component: BlogIndex,
+  component: VaultsDirectory,
 })
-function BlogIndex() {
-  const data = Route.useLoaderData()
-  const posts = Array.isArray(data) ? data : []
 
+function VaultsDirectory() {
   return (
-    <div className="animate-in fade-in duration-500 pb-20">
-      <DotMatrixText size="xl" as="h1" glow="blue" className="mb-12">
-        TECHNICAL LOGS / BLOG
-      </DotMatrixText>
+    <div className="pb-20 space-y-8">
+      <header className="pb-6 border-b border-foreground/15">
+        <div className="font-display text-[10px] text-accent-rust uppercase tracking-[0.16em] mb-3">
+          OBSIDIAN_VAULTS // KNOWLEDGE BASE
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          Engineering Vaults
+        </h1>
+        <p className="font-mono text-xs text-muted-foreground mt-2 max-w-[82ch]">
+          Select a project vault to explore its full folder hierarchy, architecture notes, backlinks, and local graph.
+        </p>
+      </header>
 
-      <div className="flex items-center justify-between mt-8">
-        <SectionLabel number="04" label="ENGINEERING LOGS" />
-        {import.meta.env.DEV && (
-          <CyberButton href="/admin/write" variant="rust" className="!p-2" title="New Post">
-            <Plus size={18} />
-          </CyberButton>
-        )}
-      </div>
-      
-      <div className="flex flex-col gap-6 mt-6">
-        {posts.map((post: any) => (
-          <Link key={post.slug} to="/blog/$slug" params={{ slug: post.slug }} className="no-underline group block">
-            <Card className="group-hover:border-accent-blue transition-colors relative overflow-hidden">
-              <div className="absolute left-0 top-0 bottom-0 w-1 bg-accent-blue opacity-0 group-hover:opacity-100 transition-opacity" />
-              
-              <div className="pl-4">
-                <span className="font-mono text-xs text-muted-foreground uppercase tracking-widest block mb-2">
-                  {new Date(post.created_at).toLocaleDateString('en-US', {
-                    year: 'numeric', month: 'short', day: '2-digit'
-                  })}
-                </span>
-                
-                <h2 className="font-display text-xl text-foreground mb-3 group-hover:text-accent-blue transition-colors">
-                  {post.title}
-                </h2>
-                
-                <p className="prose-cyber mb-0 text-muted-foreground">
-                  {post.summary}
-                </p>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {VAULTS.map((vault) => (
+          <Link
+            key={vault.id}
+            to="/blog/$vaultId"
+            params={{ vaultId: vault.id }}
+            className="group flex flex-col border border-foreground/15 bg-foreground/[0.02] hover:border-accent-rust/60 transition-colors p-6 no-underline"
+          >
+            <div className="flex items-center justify-between font-mono text-[11px] mb-4 pb-3 border-b border-foreground/10">
+              <span className="inline-flex items-center gap-1.5 text-accent-rust font-semibold uppercase">
+                <FolderGit2 className="w-3.5 h-3.5" />
+                <span>{vault.id}</span>
+              </span>
+              <span className="text-muted-foreground uppercase">
+                {vault.notes.length} NOTES · {vault.meta.status}
+              </span>
+            </div>
+
+            <h2 className="text-lg font-semibold text-foreground group-hover:text-accent-rust transition-colors">
+              {vault.meta.title}
+            </h2>
+            {vault.meta.description && (
+              <p className="text-sm text-muted-foreground mt-2 mb-5 flex-1">
+                {vault.meta.description}
+              </p>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-foreground/10 mt-auto">
+              <div className="flex flex-wrap gap-1.5">
+                {vault.meta.stack.slice(0, 4).map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2 py-0.5 border border-foreground/15 font-mono text-[10px] text-foreground/80"
+                  >
+                    {tech}
+                  </span>
+                ))}
               </div>
-            </Card>
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-accent-rust">
+                <Layers className="w-3 h-3" />
+                <span>OPEN</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </span>
+            </div>
           </Link>
         ))}
       </div>
